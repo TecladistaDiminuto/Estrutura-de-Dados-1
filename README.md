@@ -5,7 +5,7 @@ O objetivo deste trabalho consiste em fazer um sistema de chamados
 
 Algumas anotações importantes sobre o trabalho construído:
 1. o trabalho foi construído unicamente, ou seja, sozinho, sem nenhuma ajuda humana na construção do código.
-2. o trabalho foi construído sob instrução da Inteligência Artificial GEMINI.
+2. o trabalho foi construído sob instrução da Inteligência Artificial GEMINI, CHAT GPT e COPILOT.
 
 Conceitos universais:
 "#include [arquivo]": ele inclui o conteúdo (código) de um arquivo inteiramente. Sua importância se dá na praticidade de não precisar rescrever. O #include é processado pelo pré-processador do C antes da compilação de fato. Ele literalmente pega todo o texto do arquivo especificado e insere exatamente no local daquela linha.
@@ -46,4 +46,11 @@ Conceitos universais:
 3. **Cadeias de Caracteres (Strings):** Para apontar para o início de textos (`const char*`).
 4. **Manipulação de TADs:** Para atualizar diretamente o estado de estruturas dinâmicas ou coleções (como a `FilaChamados*`).
 
+## PERGUNTAS SOBRE O TRABALHO:
+# 23/09 - PROPOSTA
+- **Qual o problema/projeto proposto?**
+  R: Criação de sistema de chamado voltados para o setor da TI na organização de solicitações de assistência técnica.
+- **Quais TADS precisarão ser implementadas?**
+  R: No início do projeto, foi entendido que o conceito de TAD estivesse sido atribuído à quantidade de arquivos .c e .h. No projeto, existe o arquivo **Chamado (.c & .h)**, este arquivo faz a criação e faz os atributos dos chamados; **Entidades (.c & .h)** lista todos os agentes do sistemas, ou seja, técnicos e usuários; **Fila_Chamados (.c & .h)** faz a lista dos chamados, contendo atributos como a descrição do chamado, identificação, nome do solicitante e etc.
+- 
 
