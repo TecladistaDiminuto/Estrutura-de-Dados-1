@@ -48,9 +48,28 @@ Conceitos universais:
 
 ## PERGUNTAS SOBRE O TRABALHO:
 # 23/09 - PROPOSTA
+
+---
 - **Qual o problema/projeto proposto?**
   R: Criação de sistema de chamado voltados para o setor da TI na organização de solicitações de assistência técnica.
+--- 
 - **Quais TADS precisarão ser implementadas?**
   R: No início do projeto, foi entendido que o conceito de TAD estivesse sido atribuído à quantidade de arquivos .c e .h. No projeto, existe o arquivo **Chamado (.c & .h)**, este arquivo faz a criação e faz os atributos dos chamados; **Entidades (.c & .h)** lista todos os agentes do sistemas, ou seja, técnicos e usuários; **Fila_Chamados (.c & .h)** faz a lista dos chamados, contendo atributos como a descrição do chamado, identificação, nome do solicitante e etc.
-- 
+
+---
+
+- **Quais operações cada TAD deve ter?**
+R: foi respondido na questão anterior.
+
+---
+
+- **Como se dará o relacionamento entre os TADS (serão independentes, um dentro de outro, um contendo uma lista do outro, etc)?**
+R: Tudo começa com Entidades. Depois vem os chamados, que depende da Entidade para saber qual o usuário está solicitando. Por fim Fila_Chamados que usa as duas implementações para saber quem é o solicitante, qual o chamado referente e qual o técnico que irá resolver o chamado.
+
+---
+
+**Qual a vantagem da sua abordagem em relação a uma abordagem sem nenhum TAD?**
+R: Sem isso, seria complicado fazer todas as implementações num mesmo arquivo. Exemplo, daria para fazer isso isso tudo no arquivo main.c, mas graças aos cabeçalhos (.h) e às funções (.c),além de ser mais fácil a sua manutenção pelo fato de não envolver a main, seus arquivos podem ser usados em outros projetos, só fazendo adaptações.
+
+# 30/09 - PRIMEIRA VERSÃO
 
