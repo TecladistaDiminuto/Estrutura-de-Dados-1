@@ -69,3 +69,49 @@ int buscar_usuario(int id, Usuario* destino){
     fclose(arq);
     return 0; // usuário não encontrado
 }
+
+// Grava um usuário no final do arquivo usuarios.csv, se o id ainda não existir
+void salvar_tecnico (const Tecnico* t){
+    
+    Tecnico existente;
+
+    if(buscar_tecnico(t->id,&existente)){ // já tem alguém com esse id no arquivo?
+        printf("\n[AVISO] Já existe um técnico com ID %d no arquivo tecnicos.csv. Nada foi gravado.\n", t->id);
+        return;
+    }
+
+    FILE* arq = fopen("tecnicos.csv","a"); // "a" = "append": escreve no final e cria o arquivo se não existir
+
+    if (arq == NULL) {
+        printf("\n [ERRO] Não foi possivel abrir o arquivo tecnicos.csv para escrita!\n");
+        return;
+    }
+
+    fprintf(arq, "%d;%s;%s\n", t->id, t->nome, t->especialidade);
+    fclose(arq); // fecha o arquivo (é aqui que os dados ficam realmente gravados no disco)
+}
+
+int buscar_tecnico(int id, Tecnico* destino){
+    FILE* arq = fopen("tecnicos.csv", "r"); // "r" = "read": abre o arquivo para leitura
+
+    if (arq == NULL) {
+        return 0; // o arquivo ainda não existe: nenhum técnico foi cadastrado.
+    }
+
+    char linha[256];
+
+    while (fgets(linha, sizeof(linha), arq) != NULL){ // lê uma linha por vez, até acabar o arquivo
+        Tecnico t;
+
+        //separa a linha em: número; texto até o próximo ; ; texto até o fim da linha
+        if (sscanf(linha, "%d;%99[^;];%99[^\n]", &t.id, t.nome, t.especialidade) == 3) {
+            if (t.id == id) {
+                *destino = t; // copia o técnico encontrado para quem chamou a função
+                fclose(arq);
+                return 1; // técnico encontrado
+            }
+        }
+    }
+    fclose(arq);
+    return 0; // técnico não encontrado
+}

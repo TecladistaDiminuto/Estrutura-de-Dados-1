@@ -20,5 +20,6 @@
 
     Tecnico criar_tecnico (int id, const char* nome, const char* especialidade); //Assinatura das funções (como cabeçalho das Subs/Functions no VBA)
     void salvar_tecnico(const Tecnico* t); // grava o técnico no final do arquivo.csv
+    int buscar_tecnico(int id, Tecnico* destino); // procura o técnico no tecnicos.csv; retorna 1 se achou, 0 se não achou; se achou, copia os dados para destino
 
 #endif // ENTIDADES_H
