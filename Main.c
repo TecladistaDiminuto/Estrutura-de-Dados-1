@@ -1,4 +1,4 @@
-#ifdef _win32
+#ifdef _WIN32
     #include <windows.h>
 #endif
 #include <stdio.h>
@@ -8,7 +8,7 @@
 
 int main() {
 
-    #ifdef _win32
+    #ifdef _WIN32
         SetConsoleOutputCP(65001); // Configura a saída do console para UTF-8 no Windows
     #endif
 
@@ -16,6 +16,8 @@ int main() {
 
     //1. criar entidades de teste
     Usuario u1 = criar_usuario(1, "Emerson", "Sistemas de Informacao");
+    salvar_usuario(&u1); // Salva o usuário no arquivo CSV
+
     Tecnico t1 = criar_tecnico(101, "Carlos", "Redes / Software");
 
     //2. Criar e enfileirar chamados
