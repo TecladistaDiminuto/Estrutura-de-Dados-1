@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "Chamado.h"
+#include <stdlib.h>
 
 // Abre o chamado com status 0 (pendente)
 Chamado abrir_chamado(int id, Usuario u, const char* descricao) {
@@ -89,4 +90,79 @@ void salvar_chamado(const Chamado* c){
 
     fprintf(arq, "%d;%d;%d;%s;%s;%d\n", c->id_chamado, c->solicitante.id, c->tecnico_responsavel.id, descricao, resposta, c->status);
     fclose(arq); // fecha o arquivo (é aqui que os dados ficam realmente gravados no disco)
+}
+
+// Devolve o início do próximo campo e avança o cursor para depois do ';'.
+// Diferente do strtok, funciona também com campos vazios.
+static char* proximo_campo(char** cursor) {
+    char* inicio = *cursor;
+    char* separador = strchr(inicio, ';');
+
+    if (separador != NULL) {
+        *separador = '\0';        // fecha o campo no lugar do ';'
+        *cursor = separador + 1;  // o próximo campo começa logo depois
+    } else {
+        *cursor = inicio + strlen(inicio); // era o último campo
+    }
+    return inicio;
+}
+
+// Converte uma linha do chamados.csv em um Chamado. Retorna 1 se deu certo, 0 se a linha for inválida.
+static int chamado_de_linha(char* linha, Chamado* c) {
+    char* cursor = linha;
+
+    int id         = atoi(proximo_campo(&cursor));
+    int id_usuario = atoi(proximo_campo(&cursor));
+    int id_tecnico = atoi(proximo_campo(&cursor));
+    char* descricao = proximo_campo(&cursor);
+    char* resposta  = proximo_campo(&cursor);
+    int status     = atoi(proximo_campo(&cursor));
+
+    Usuario u;
+    if (!buscar_usuario(id_usuario, &u)) {
+        return 0; // usuário não existe no usuarios.csv
+    }
+
+    c->id_chamado = id;
+    c->solicitante = u;
+
+    if (id_tecnico != 0) {
+        if (!buscar_tecnico(id_tecnico, &c->tecnico_responsavel)) {
+            return 0; // técnico não existe no tecnicos.csv
+        }
+    } else {
+        c->tecnico_responsavel = (Tecnico){0}; // nenhum técnico atribuído
+    }
+
+    strncpy(c->descricao, descricao, sizeof(c->descricao) - 1);
+    c->descricao[sizeof(c->descricao) - 1] = '\0';
+    strncpy(c->resposta, resposta, sizeof(c->resposta) - 1);
+    c->resposta[sizeof(c->resposta) - 1] = '\0';
+    c->status = status;
+
+    return 1;
+}
+
+// Procura um chamado pelo id no arquivo chamados.csv
+int buscar_chamado(int id, Chamado* destino) {
+    FILE* arq = fopen("chamados.csv", "r");
+
+    if (arq == NULL) {
+        return 0;
+    }
+
+    char linha[600];
+
+    while (fgets(linha, sizeof(linha), arq) != NULL) {
+        Chamado c;
+
+        if (chamado_de_linha(linha, &c) && c.id_chamado == id) {
+            *destino = c;
+            fclose(arq);
+            return 1;
+        }
+    }
+
+    fclose(arq);
+    return 0;
 }

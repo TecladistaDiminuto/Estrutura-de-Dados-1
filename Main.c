@@ -35,7 +35,14 @@ int main() {
     Chamado c1 = abrir_chamado(1,u1, "Computador não liga no laboratório");
     enfileirar_chamado(&fila, c1);
     salvar_chamado(&c1); // Salva o chamado no arquivo CSV
-
+    Chamado lido;
+    if (buscar_chamado(1,&lido)){
+        printf("--- CHAMADO LIDO DO ARQUIVO ---\n");
+        exibir_chamado(&lido);
+    } else {
+        printf("Chamado não encontrado.\n");
+    }
+    
     //3. Exibir fila pendente
     printf ("--- CHAMADOS PENDENTES ---\n");
     listar_chamados(fila); //possivelmente aqui há um erro, pois a função listar_chamados não foi definida no código fornecido. Certifique-se de implementar essa função para exibir os chamados na fila.
