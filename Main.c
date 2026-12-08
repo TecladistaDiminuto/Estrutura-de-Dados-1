@@ -30,10 +30,11 @@ int main() {
 
     Tecnico t1 = criar_tecnico(101, "Carlos", "Redes / Software");
     salvar_tecnico(&t1); // Salva o técnico no arquivo CSV
-    
+
     //2. Criar e enfileirar chamados
     Chamado c1 = abrir_chamado(1,u1, "Computador não liga no laboratório");
     enfileirar_chamado(&fila, c1);
+    salvar_chamado(&c1); // Salva o chamado no arquivo CSV
 
     //3. Exibir fila pendente
     printf ("--- CHAMADOS PENDENTES ---\n");

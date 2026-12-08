@@ -55,3 +55,38 @@ void exibir_chamado(const Chamado* c) {
             break;
     }
 }
+
+//Troca caracteres que quebrariam o CSV: ";" vira "," e quebra de linha vira espaço
+static void limpar_texto(char* destino, const char* origem, int tamanho) {
+    strncpy(destino, origem, tamanho - 1);
+    destino[tamanho - 1] = '\0'; // Garantir terminação nula
+
+    for (int i = 0;destino[i] != '\0';i++){
+        if (destino[i] == ';') {
+            destino[i] = ','; // Substitui ";" por ","
+        } 
+        
+        if (destino[i] == '\n' || destino[i] == '\r') {
+            destino[i] = ' '; // Substitui quebras de linha por espaço
+        }
+    }
+}
+
+// Grava um chamado no final do arquivo chamados.csv
+void salvar_chamado(const Chamado* c){
+    FILE* arq = fopen("chamados.csv","a"); // "a" = "append": escreve no final e cria o arquivo se não existir
+
+    if (arq == NULL) {
+        printf("\n [ERRO] Não foi possivel abrir o arquivo chamados.csv para escrita!\n");
+        return;
+    }
+
+    char descricao[255];
+    char resposta[255];
+
+    limpar_texto(descricao, c->descricao, sizeof(descricao));
+    limpar_texto(resposta, c->resposta, sizeof(resposta));
+
+    fprintf(arq, "%d;%d;%d;%s;%s;%d\n", c->id_chamado, c->solicitante.id, c->tecnico_responsavel.id, descricao, resposta, c->status);
+    fclose(arq); // fecha o arquivo (é aqui que os dados ficam realmente gravados no disco)
+}
