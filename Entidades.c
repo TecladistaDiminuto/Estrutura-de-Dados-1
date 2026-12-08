@@ -33,6 +33,31 @@ void salvar_usuario (const Usuario* u){
         return;
     }
 
-    fprintf(arq, "%d,%s,%s\n", u->id, u->nome, u->departamento);
+    fprintf(arq, "%d;%s;%s\n", u->id, u->nome, u->departamento);
     fclose(arq); // fecha o arquivo (é aqui que os dados ficam realmente gravados no disco)
+}
+
+int buscar_usuario(int id, Usuario* destino){
+    FILE* arq = fopen("usuarios.csv", "r"); // "r" = "read": abre o arquivo para leitura
+
+    if (arq == NULL) {
+        return 0; // o arquivo ainda não existe: nenhum usuário foi cadastrado.
+    }
+
+    char linha[256];
+
+    while (fgets(linha, sizeof(linha), arq) != NULL){ // lê uma linha por vez, até acabar o arquivo
+        Usuario u;
+
+        //separa a linha em: número; texto até o próximo ; ; texto até o fim da linha
+        if (sscanf(linha, "%d;%99[^;];%99[^\n]", &u.id, u.nome, u.departamento) == 3) {
+            if (u.id == id) {
+                *destino = u; // copia o usuário encontrado para quem chamou a função
+                fclose(arq);
+                return 1; // usuário encontrado
+            }
+        }
+    }
+    fclose(arq);
+    return 0; // usuário não encontrado
 }

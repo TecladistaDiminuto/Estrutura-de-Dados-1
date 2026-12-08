@@ -10,6 +10,7 @@
 
     Usuario criar_usuario (int id, const char* nome, const char* departamento); //assinatura das funções (como cabeçalho das Subs/Functions no VBA)
     void salvar_usuario(const Usuario* u); // grava o usuário no final do arquivo.csv
+    int buscar_usuario(int id, Usuario* destino); // procura o usuário no usuarios.csv; retorna 1 se achou, 0 se não achou; se achou, copia os dados para destino
 
     typedef struct {
         int id;

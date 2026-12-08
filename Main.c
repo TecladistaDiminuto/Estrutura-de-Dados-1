@@ -18,6 +18,13 @@ int main() {
     Usuario u1 = criar_usuario(1, "Emerson", "Sistemas de Informacao");
     salvar_usuario(&u1); // Salva o usuário no arquivo CSV
 
+    Usuario achado;
+    if(buscar_usuario(1,&achado)){
+        printf("Usuário encontrado: %s (%s)\n", achado.nome, achado.departamento);
+    } else {
+        printf("Usuário não encontrado.\n");
+    }
+
     Tecnico t1 = criar_tecnico(101, "Carlos", "Redes / Software");
 
     //2. Criar e enfileirar chamados
