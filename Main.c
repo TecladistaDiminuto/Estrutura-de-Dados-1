@@ -18,6 +18,9 @@ int main() {
     Usuario u1 = criar_usuario(1, "Emerson", "Sistemas de Informacao");
     salvar_usuario(&u1); // Salva o usuário no arquivo CSV
 
+    Usuario u2 = criar_usuario(2,"Ana", "Financeiro");
+    salvar_usuario(&u2); // Salva o usuário no arquivo CSV
+
     Usuario achado;
     if(buscar_usuario(1,&achado)){
         printf("Usuário encontrado: %s (%s)\n", achado.nome, achado.departamento);

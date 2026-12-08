@@ -24,12 +24,20 @@ Tecnico criar_tecnico(int id, const char* nome, const char* especialidade) {
     return t;
 }
 
+// Grava um usuário no final do arquivo usuarios.csv, se o id ainda não existir
 void salvar_usuario (const Usuario* u){
     
+    Usuario existente;
+
+    if(buscar_usuario(u->id,&existente)){ // já tem alguém com esse id no arquivo?
+        printf("\n[AVISO] Já existe um usuário com ID %d no arquivo usuarios.csv. Nada foi gravado.\n", u->id);
+        return;
+    }
+
     FILE* arq = fopen("usuarios.csv","a"); // "a" = "append": escreve no final e cria o arquivo se não existir
 
     if (arq == NULL) {
-        printf("\n [ERRO] Nao foi possivel abrir o arquivo usuarios.csv para escrita!\n");
+        printf("\n [ERRO] Não foi possivel abrir o arquivo usuarios.csv para escrita!\n");
         return;
     }
 
