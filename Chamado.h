@@ -3,7 +3,7 @@
     #define CHAMADO_H
 
     #include "Entidades.h" // inclui o cabeçalho Entidades.h para usar as estruturas Usuario e Tecnico
-
+    #include <stdio.h>
     typedef struct {
         int id_chamado; 
         Usuario solicitante; 
@@ -25,4 +25,7 @@
 
     int buscar_chamado(int id, Chamado* destino); // Procura o chamado no arquivo chamados.csv; retorna 1 se achou, 0 se não achou; se achou, copia os dados para destino
 
+    int ler_proximo_chamado(FILE* arq, Chamado* c); // Lê o próximo chamado válido de um arquivo aberto; retorna 0 quando acaba o arquivo ou quando encontra uma linha inválida; retorna 1 se leu um chamado válido e preenche c
+    int proximo_id_chamado(void); // maior id do chamados.csv + 1 (ou 1, se o arquivo não existir)
+    
 #endif // CHAMADO_H

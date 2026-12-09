@@ -207,13 +207,52 @@ void atualizar_chamado (const Chamado* c){
         }
     }
 
-    if (!encontrou){
-        escrever_chamado(temp,c); // chamado novo: vai para o final
+    if (!encontrou) {
+        escrever_chamado(temp, c); // chamado novo: vai para o final
     }
 
     fclose(original);
     fclose(temp);
 
-    remove("chamados.csv"); //apaga o arquivo antigo
-    rename("chamados.tmp", "chamados.csv"); //o temporário assume o lugar dele
+    remove("chamados.csv");                 // apaga o arquivo antigo
+    rename("chamados.tmp", "chamados.csv"); // o temporário assume o lugar dele
+}
+
+// Lê o próximo chamado válido de um arquivo já aberto. Retorna 1 se leu, 0 se o arquivo acabou.
+int ler_proximo_chamado(FILE* arq, Chamado* c) {
+    char linha[600];
+
+    while (fgets(linha, sizeof(linha), arq) != NULL) {
+        if (chamado_de_linha(linha, c)) {
+            return 1; // leu um chamado válido
+        }
+        // linha inválida (usuário ou técnico inexistente): pula para a próxima
+    }
+    return 0; // acabou o arquivo
+}
+
+//Descobre o próximo id livre: o maior id do arquivo + 1
+int proximo_id_chamado(void) {
+    FILE* arq = fopen("chamados.csv", "r");
+
+    if (arq == NULL) {
+        return 1; // arquivo não existe, então o próximo id é 1
+    }
+
+    char linha[600];
+    int maior=0;
+    
+
+    while (fgets(linha, sizeof(linha), arq) != NULL) {
+        
+        int id= atoi(linha); // id é o número no começo da linha, antes do primeiro ';'
+        
+        if(id>maior){
+            maior=id;
+        }
+        
+    }
+
+    fclose(arq);
+    return maior + 1; // próximo id é o maior encontrado + 1
 }

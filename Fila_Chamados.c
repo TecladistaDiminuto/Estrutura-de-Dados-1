@@ -91,3 +91,24 @@ void listar_chamados(Fila_Chamados f) {
         idx = (idx +1)%f.capacidade;
     }
 }
+
+//Lê o chamados.csv e enfileira os chamados abertos, na ordem em que aparecem no arquivo, na fila de chamados.
+void carregar_chamados_abertos(Fila_Chamados* f){
+    FILE* arq = fopen("chamados.csv", "r");
+    
+    if (arq == NULL) {
+        printf("\n[AVISO] Nao foi possivel abrir o arquivo chamados.csv para leitura. Nenhum chamado foi carregado.\n");
+        return;
+    }
+
+    Chamado c;
+
+    while (ler_proximo_chamado(arq, &c)) {
+        if (c.status == 0) { // 0 - Aberto
+            enfileirar_chamado(f, c);
+        }
+    }
+
+    fclose(arq);
+    
+}

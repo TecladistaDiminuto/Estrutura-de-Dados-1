@@ -12,52 +12,40 @@ int main() {
         SetConsoleOutputCP(65001); // Configura a saída do console para UTF-8 no Windows
     #endif
 
-    Fila_Chamados fila = criar_fila(10); // Inicializa a fila com capacidade para 10 chamados
+    Fila_Chamados fila = criar_fila(10);
 
-    //1. criar entidades de teste
+    // Entidades de teste (só são gravadas se o id ainda não existir)
     Usuario u1 = criar_usuario(1, "Emerson", "Sistemas de Informacao");
-    salvar_usuario(&u1); // Salva o usuário no arquivo CSV
-
-    Usuario u2 = criar_usuario(2,"Ana", "Financeiro");
-    salvar_usuario(&u2); // Salva o usuário no arquivo CSV
-
-    Usuario achado;
-    if(buscar_usuario(1,&achado)){
-        printf("Usuário encontrado: %s (%s)\n", achado.nome, achado.departamento);
-    } else {
-        printf("Usuário não encontrado.\n");
-    }
-
+    salvar_usuario(&u1);
     Tecnico t1 = criar_tecnico(101, "Carlos", "Redes / Software");
-    salvar_tecnico(&t1); // Salva o técnico no arquivo CSV
+    salvar_tecnico(&t1);
 
-    //2. Criar e enfileirar chamados
-    Chamado c1 = abrir_chamado(1,u1, "Computador não liga no laboratório");
+    // Traz do arquivo os chamados que ficaram pendentes na última execução
+    carregar_chamados_abertos(&fila);
+    printf("--- CHAMADOS PENDENTES AO INICIAR ---\n");
+    listar_chamados(fila);
+
+    // Abre dois chamados novos, com ids gerados automaticamente
+    Chamado c1 = abrir_chamado(proximo_id_chamado(), u1, "Computador não liga no laboratório");
     enfileirar_chamado(&fila, c1);
-    atualizar_chamado(&c1); // grava o chamado novo (ou reaproveita a linha, se o id já existir)
-    
-    
-    Chamado lido;
-    if (buscar_chamado(1,&lido)){
-        printf("--- CHAMADO LIDO DO ARQUIVO ---\n");
-        exibir_chamado(&lido);
-    } else {
-        printf("Chamado não encontrado.\n");
+    atualizar_chamado(&c1); // grava ANTES de gerar o próximo id
+
+    Chamado c2 = abrir_chamado(proximo_id_chamado(), u1, "Impressora sem toner");
+    enfileirar_chamado(&fila, c2);
+    atualizar_chamado(&c2);
+
+    // O técnico atende o primeiro da fila
+    Chamado atendimento = desenfileirar_chamado(&fila);
+
+    if (atendimento.id_chamado != -1) { // -1 significa que a fila estava vazia
+        atender_chamado(&atendimento, t1);
+        fechar_chamado(&atendimento, "Atendimento concluido com sucesso");
+        atualizar_chamado(&atendimento);
+
+        printf("--- CHAMADO RESOLVIDO ---\n");
+        exibir_chamado(&atendimento);
     }
 
-    //3. Exibir fila pendente
-    printf ("--- CHAMADOS PENDENTES ---\n");
-    listar_chamados(fila); //possivelmente aqui há um erro, pois a função listar_chamados não foi definida no código fornecido. Certifique-se de implementar essa função para exibir os chamados na fila.
-
-    //4.Técnico atende o chamado
-    Chamado c_atendimento = desenfileirar_chamado(&fila);
-    atender_chamado(&c_atendimento, t1);
-    fechar_chamado (&c_atendimento, "fonte trocada com sucesso");
-
-    atualizar_chamado(&c_atendimento); // grava no arquivo o chamado concluído
-
-    printf ("--- CHAMADO RESOLVIDO ---\n");
-    exibir_chamado(&c_atendimento);
-
+    liberar_fila(&fila);
     return 0;
 }
