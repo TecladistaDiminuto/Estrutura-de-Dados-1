@@ -21,7 +21,8 @@
     void fechar_chamado(Chamado* c, const char* resposta); // Escreve a resposta do técnico e muda o status para "Concluído".
     void exibir_chamado(const Chamado* c); // Exibe as informações do chamado, incluindo o status e a resposta, se houver.
     void salvar_chamado(const Chamado* c); // Grava o chamado no arquivo chamados.csv
-    
+    void atualizar_chamado(const Chamado* c); // Atualiza as informações de um chamado existente no arquivo chamados.csv
+
     int buscar_chamado(int id, Chamado* destino); // Procura o chamado no arquivo chamados.csv; retorna 1 se achou, 0 se não achou; se achou, copia os dados para destino
 
 #endif // CHAMADO_H

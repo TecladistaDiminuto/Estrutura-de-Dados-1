@@ -73,6 +73,17 @@ static void limpar_texto(char* destino, const char* origem, int tamanho) {
     }
 }
 
+// escreve um chamado como uma linha do CSV (usado ao salvar e ao atualizar)
+static void escrever_chamado(FILE* arq, const Chamado* c) {
+    char descricao[255];
+    char resposta[255];
+
+    limpar_texto(descricao, c->descricao, sizeof(descricao));
+    limpar_texto(resposta, c->resposta, sizeof(resposta));
+
+    fprintf(arq, "%d;%d;%d;%s;%s;%d\n", c->id_chamado, c->solicitante.id, c->tecnico_responsavel.id, descricao, resposta, c->status);
+}
+
 // Grava um chamado no final do arquivo chamados.csv
 void salvar_chamado(const Chamado* c){
     FILE* arq = fopen("chamados.csv","a"); // "a" = "append": escreve no final e cria o arquivo se não existir
@@ -82,15 +93,11 @@ void salvar_chamado(const Chamado* c){
         return;
     }
 
-    char descricao[255];
-    char resposta[255];
-
-    limpar_texto(descricao, c->descricao, sizeof(descricao));
-    limpar_texto(resposta, c->resposta, sizeof(resposta));
-
-    fprintf(arq, "%d;%d;%d;%s;%s;%d\n", c->id_chamado, c->solicitante.id, c->tecnico_responsavel.id, descricao, resposta, c->status);
+    escrever_chamado(arq, c);
     fclose(arq); // fecha o arquivo (é aqui que os dados ficam realmente gravados no disco)
 }
+
+
 
 // Devolve o início do próximo campo e avança o cursor para depois do ';'.
 // Diferente do strtok, funciona também com campos vazios.
@@ -165,4 +172,48 @@ int buscar_chamado(int id, Chamado* destino) {
 
     fclose(arq);
     return 0;
+}
+
+void atualizar_chamado (const Chamado* c){
+    FILE* original = fopen("chamados.csv", "r");
+
+    if (original == NULL) {
+        salvar_chamado(c);
+        return;
+    }
+    
+    FILE* temp=fopen("chamados.tmp","w"); //write: cria o arquivo se não existir, e apaga o conteúdo se existir
+
+    if(temp==NULL){
+        printf("\n[ERRO] Não foi possível criar o arquivo temporário para atualizar o chamado.\n");
+        fclose(original);
+        return;
+    }
+
+    char linha[600];
+    int encontrou=0;
+
+    while(fgets(linha,sizeof(linha),original)!=NULL){
+        if (atoi(linha)==c->id_chamado){// atoi lê só o número do começo da linha: o id
+            if (!encontrou){
+                escrever_chamado(temp,c);
+                encontrou = 1;
+            }
+
+            // se o mesmo id aparecer de novo, essas linhas repetidas são descartadas
+
+        }else{
+            fputs(linha, temp); //copia a linha como estava
+        }
+    }
+
+    if (!encontrou){
+        escrever_chamado(temp,c); // chamado novo: vai para o final
+    }
+
+    fclose(original);
+    fclose(temp);
+
+    remove("chamados.csv"); //apaga o arquivo antigo
+    rename("chamados.tmp", "chamados.csv"); //o temporário assume o lugar dele
 }
