@@ -46,67 +46,73 @@ Conceitos universais:
 3. **Cadeias de Caracteres (Strings):** Para apontar para o início de textos (`const char*`).
 4. **Manipulação de TADs:** Para atualizar diretamente o estado de estruturas dinâmicas ou coleções (como a `FilaChamados*`).
 
-## PERGUNTAS SOBRE O TRABALHO:
-# 23/09 - PROPOSTA
+---
+
+# PERGUNTAS SOBRE O TRABALHO:
+## 23/09 - PROPOSTA
 
 ---
+
 1. **Qual o problema/projeto proposto?**
-  R: Criação de sistema de chamado voltados para o setor da TI na organização de solicitações de assistência técnica.
+> Criação de sistema de chamado voltados para o setor da TI na organização de solicitações de assistência técnica.
+
 --- 
+
 2. **Quais TADS precisarão ser implementadas?**
-  R: No início do projeto, foi entendido que o conceito de TAD estivesse sido atribuído à quantidade de arquivos .c e .h. No projeto, existe o arquivo **Chamado (.c & .h)**, este arquivo faz a criação e faz os atributos dos chamados; **Entidades (.c & .h)** lista todos os agentes do sistemas, ou seja, técnicos e usuários; **Fila_Chamados (.c & .h)** faz a lista dos chamados, contendo atributos como a descrição do chamado, identificação, nome do solicitante e etc.
+> No início do projeto, foi entendido que o conceito de TAD estivesse sido atribuído à quantidade de arquivos .c e .h. Vou continuar com esta linha de pensamento. No projeto, existe o arquivo **Chamado (.c & .h)**, este arquivo faz a criação e faz os atributos dos chamados; **Entidades (.c & .h)** lista todos os agentes do sistemas, ou seja, técnicos e usuários; **Fila_Chamados (.c & .h)** faz a lista dos chamados, contendo atributos como a descrição do chamado, identificação, nome do solicitante e etc; **Menu (.c & .h)** faz a interação com o usuário e define as opções.
 
 ---
 
 3. **Quais operações cada TAD deve ter?**
-  R: foi respondido na questão anterior.
+> Foi respondido na questão anterior.
 ---
 
 4. **Como se dará o relacionamento entre os TADS (serão independentes, um dentro de outro, um contendo uma lista do outro, etc)?**
-  R: Tudo começa com Entidades. Depois vem os chamados, que depende da Entidade para saber qual o usuário está solicitando. Por fim Fila_Chamados que usa as duas implementações para saber quem é o solicitante, qual o chamado referente e qual o técnico que irá resolver o chamado.
+> Tudo começa com *Entidades*. Depois vem os *Chamados*, que depende da *Entidade* para saber qual o usuário está solicitando. *Fila_Chamados* que usa as duas implementações para saber quem é o solicitante, qual o chamado referente e qual o técnico que irá resolver o chamado. tTdo isso será manipulado em *Menu*, onde mostra as opções de interação que o usuário pode fazer.
 ---
 
 5. **Qual a vantagem da sua abordagem em relação a uma abordagem sem nenhum TAD?**
-  R: Sem isso, seria complicado fazer todas as implementações num mesmo arquivo. Exemplo, daria para fazer isso isso tudo no arquivo main.c, mas graças aos cabeçalhos (.h) e às funções (.c),além de ser mais fácil a sua manutenção pelo fato de não envolver a main, seus arquivos podem ser usados em outros projetos, só fazendo adaptações.
+> Sem isso, seria complicado fazer todas as implementações num mesmo arquivo. Exemplo, daria para fazer isso isso tudo no arquivo main.c, mas graças aos cabeçalhos (.h) e às funções (.c),além de ser mais fácil a sua manutenção pelo fato de não envolver a main, seus arquivos podem ser usados em outros projetos, só fazendo adaptações.
+---
 
-# 30/09 - PRIMEIRA VERSÃO
+
+## 30/09 - PRIMEIRA VERSÃO
 1. **Quais atributos você precisou colocar em cada TAD implementado?**
-  R: Em "Chamados" tem: 
-> typedef struct {int id_chamado; Usuario solicitante; Tecnico tecnico_responsavel; char descricao[255]; char resposta[255]; int status; // 0 - Aberto, 1 - Em andamento, 2 - Concluído} Chamado. 
+> Em "Chamados" tem: 
+- typedef struct_ {int id_chamado; Usuario solicitante; Tecnico tecnico_responsavel; char descricao[255]; char resposta[255]; int status; // 0 - Aberto, 1 - Em andamento, 2 - Concluído} Chamado. 
 
-Em "Entidades" tem:
-> typedef struct {int id; char nome[100]; char departamento[100]} Usuario.
+> Em "Entidades" tem:
+- typedef struct {int id; char nome[100]; char departamento[100]} Usuario.
+- typedef struct {int id; char nome[100]; char especialidade[255]} Tecnico;
 
-> typedef struct {int id; char nome[100]; char especialidade[255]} Tecnico;
-
-Em "Fila_Chamados" tem:
-> typedef struct {Chamado* elementos; int capacidade; int inicio; int fim; int tamanho} Fila_Chamados;
+> Em "Fila_Chamados" tem:
+- typedef struct {Chamado* elementos; int capacidade; int inicio; int fim; int tamanho} Fila_Chamados;
 
 2. **O seu programa principal consegue acessar e modificar esses atributos dos seus TADs diretamente?**
-  R: Sim. Eles têm as funções de criar, alterar e excluir.
+> R: Não. Nesta forma ele só faz as inserções, ou seja, faz novos cadastros. Apesar de ter um módulo em que muda o status de um chamado "aberto" para, ou "Em andamento" ou "Concluído". 
 
 3. **Se você tivesse que mudar o nome de um atributo, quais arquivos você precisaria editar?**
-  R: Os arquivos de implementação (.h) principalmente. Acredito que .c também, caso faça uma referência ao atributo de maneira estática.
+>R: Os arquivos de implementação (.h) principalmente, Entidades e Chamado. Esses arquivos mexem diretamente nas caraterísticas dos chamados e das entidades do sistema. 
 
 4. **Em que momentos/situações do seu programa principal você aloca/realoca memória para os TADs?**
-  R: Quando é feito novos cadastros de entidades e chamados.
+>R: Quando é feito novos cadastros de entidades e chamados.
 
 5. **Em que momentos/situações do seu programa principal você libera a memória alocada para os TADs?**
-  R: Quando o chamado é finalizado.
+>R: Quando o chamado é finalizado.
 
 # 07/10 - Versão Final
 
 1. **Que alterações você teve que fazer (além de mover as structs de arquivo) para o seu projeto continuar funcionando?**
-  R: Basicamente chamei as fiz as implementações e coloquei funções nos arquivos .c e na main eu apenas executei o que havia sido escrito no .c e implementado no .h.
+>  A principal coisa feito foi o menu em que o usuário faz a participação e a criação dos "bancos de dados" simples de CSV. Mudanças nos Switch Cases, que é fundamental nas decisões do algoritmo com base na entrada do usuário. Manipulação de arquivo com o Fgets.
 
 2. **O seu programa principal consegue acessar e modificar esses atributos dos seus TADs diretamente?** 
-  R: Não. A main apenas faz a execução, não consegue alterar nada diretamente.
+> Não. A main apenas faz a execução, não consegue alterar nada diretamente.
 
 3. **Se você tivesse que mudar o nome de um atributo, quais arquivos você precisaria editar?**
-  R: Os arquivos .h, pois é lá que estão todas as instruções de execuções, como nome de variável, estrutura, funções e etc.
+> Os arquivos .h, pois é lá que estão todas as instruções de execuções, como nome de variável, estrutura, funções e etc.
 
 4. **Você achou a alteração vantajosa ou desvantajosa para o seu projeto e por quê?**
- R: Vantajosa porque a alteração é apenas em um arquivo só. Muito mais acessível.
+> Vantajosa porque a alteração é apenas em um arquivo só. Muito mais acessível.
 
 5. **De forma bem breve, quais operações são passíveis de executar no menu do seu programa? Alguma delas não funciona como você gostaria? O que falta?**
-  R: 
+> Na nova versão, Temos "Cadastro", "Chamado" e "Sair". Ao selecionar "Cadastro", cadastra o usuário, técnico ou volta à tela anterior. Ao cadastrar, vai pedir os atributos. Em "Chamados", tem "Iniciar um chamado", "Chamados Pendentes" e "Chamados finalizados". "Iniciar um chamado" escreve um novo chamado e armazena em Chamados.csv. "Chamados Pendentes" lista todos os chamados que estão em aberto. "Chamados finalizados" lista todos os chamados finalizados.
