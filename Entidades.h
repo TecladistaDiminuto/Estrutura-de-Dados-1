@@ -1,25 +1,31 @@
 #ifndef ENTIDADES_H
-   
+
     #define ENTIDADES_H
 
-    typedef struct {
-        int id;
-        char nome[100];
-        char departamento[100];
-    } Usuario; // Caracracterísticas do Usuário
+    // Tipos "opacos": o .h só diz que eles existem. Os campos ficam escondidos dentro do Entidades.c
+    typedef struct Usuario Usuario;
+    typedef struct Tecnico Tecnico;
 
-    Usuario criar_usuario (int id, const char* nome, const char* departamento); //assinatura das funções (como cabeçalho das Subs/Functions no VBA)
-    void salvar_usuario(const Usuario* u); // grava o usuário no final do arquivo.csv
-    int buscar_usuario(int id, Usuario* destino); // procura o usuário no usuarios.csv; retorna 1 se achou, 0 se não achou; se achou, copia os dados para destino
+    // ---------- Usuario ----------
+    Usuario* criar_usuario(int id, const char* nome, const char* departamento); // aloca e preenche; devolve NULL se faltar memória
+    void destruir_usuario(Usuario* u);                                          // libera a memória do usuário
 
-    typedef struct {
-        int id;
-        char nome[100];
-        char especialidade[255];
-    } Tecnico; // Características do Técnico
+    int usuario_id(const Usuario* u);
+    const char* usuario_nome(const Usuario* u);
+    const char* usuario_departamento(const Usuario* u);
 
-    Tecnico criar_tecnico (int id, const char* nome, const char* especialidade); //Assinatura das funções (como cabeçalho das Subs/Functions no VBA)
-    void salvar_tecnico(const Tecnico* t); // grava o técnico no final do arquivo.csv
-    int buscar_tecnico(int id, Tecnico* destino); // procura o técnico no tecnicos.csv; retorna 1 se achou, 0 se não achou; se achou, copia os dados para destino
+    void salvar_usuario(const Usuario* u); // grava no usuarios.csv, se o id ainda não existir
+    Usuario* buscar_usuario(int id);       // procura no usuarios.csv; devolve um usuário novo (quem chamou deve destruir) ou NULL
+
+    // ---------- Tecnico ----------
+    Tecnico* criar_tecnico(int id, const char* nome, const char* especialidade);
+    void destruir_tecnico(Tecnico* t);
+
+    int tecnico_id(const Tecnico* t);
+    const char* tecnico_nome(const Tecnico* t);
+    const char* tecnico_especialidade(const Tecnico* t);
+
+    void salvar_tecnico(const Tecnico* t);
+    Tecnico* buscar_tecnico(int id);
 
 #endif // ENTIDADES_H
