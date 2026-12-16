@@ -99,8 +99,16 @@ Conceitos universais:
 
 5. **Em que momentos/situações do seu programa principal você libera a memória alocada para os TADs?**
 >R: Quando o chamado é finalizado.
+---
+## ALTERAÇÃO PARA A VERSÃO FINAL
+- **Passe Passar as structs dos arquivos .h para os arquivos .c, fazendo as alterações necessárias para que seu programa continue funcionando.**
 
-# 07/10 - Versão Final
+> Mudança feita. Foi feita toda reescrita do algoritmo para adaptar à exigência.
+> _"Antes, o .h mostrava a struct e qualquer um podia mexer nos campos. Agora o .h só mostra as operações e a struct fica escondida no .c, então os dados só mudam pelas funções do TAD, e eu posso trocar a implementação sem quebrar quem usa." - Claude_ 
+
+---
+
+## 07/10 - Versão Final
 
 1. **Que alterações você teve que fazer (além de mover as structs de arquivo) para o seu projeto continuar funcionando?**
 >  A principal coisa feito foi o menu em que o usuário faz a participação e a criação dos "bancos de dados" simples de CSV. Mudanças nos Switch Cases, que é fundamental nas decisões do algoritmo com base na entrada do usuário. Manipulação de arquivo com o Fgets.
@@ -112,7 +120,8 @@ Conceitos universais:
 > Os arquivos .h, pois é lá que estão todas as instruções de execuções, como nome de variável, estrutura, funções e etc.
 
 4. **Você achou a alteração vantajosa ou desvantajosa para o seu projeto e por quê?**
-> Vantajosa porque a alteração é apenas em um arquivo só. Muito mais acessível.
+> Vantajosa porque a alteração é apenas em um arquivo só. Muito mais acessível. Envolve **encapsulamento**, **liberdade para mudar por dentro** e infere um significado real de um **TAD**, que é um tipo descrito pelas suas operações, não pela sua representação.
 
 5. **De forma bem breve, quais operações são passíveis de executar no menu do seu programa? Alguma delas não funciona como você gostaria? O que falta?**
 > Na nova versão, Temos "Cadastro", "Chamado" e "Sair". Ao selecionar "Cadastro", cadastra o usuário, técnico ou volta à tela anterior. Ao cadastrar, vai pedir os atributos. Em "Chamados", tem "Iniciar um chamado", "Chamados Pendentes" e "Chamados finalizados". "Iniciar um chamado" escreve um novo chamado e armazena em Chamados.csv. "Chamados Pendentes" lista todos os chamados que estão em aberto. "Chamados finalizados" lista todos os chamados finalizados.
+
