@@ -1,6 +1,9 @@
 1;1;101;Computador não liga no laboratório;Atendimento concluido com sucesso;2
 2;1;101;Impressora sem toner;Atendimento concluido com sucesso;2
 3;1;101;Computador não liga no laboratório;Atendimento concluido com sucesso;2
-4;1;0;Impressora sem toner;;0
-5;1;0;Computador não liga no laboratório;;0
-6;1;0;Impressora sem toner;;0
+4;1;101;Impressora sem toner;Atendimento concluido com sucesso;2
+5;1;1;Computador não liga no laboratório;O toner estava vazio. Foi substituído e está funcionando normalmente.;2
+6;1;1;Impressora sem toner;Amém;2
+7;1;1;Computador não liga no laboratório;Alteração do tone;2
+8;1;1;Impressora sem toner;botaa;2
+9;1;1;Incêndio no computador;extintor de sangue, fogo e labareda;2
